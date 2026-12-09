@@ -359,26 +359,35 @@
       display: block;
       width: 100%;
       max-width: 100%;
-      min-width: 0;
+      min-width: 100%;
       padding: 9px 11px;
-      background: rgba(255, 255, 255, 0.92);
+      background-color: rgba(255, 255, 255, 0.92);
       border: 1px solid #d4cfc5;
       border-radius: 0;
+      -webkit-appearance: none;
+      appearance: none;
       font-family: "Noto Serif TC", sans-serif;
       font-size: 13.5px;
+      line-height: 1.4;
       color: var(--ink-main);
       margin-bottom: 11px;
       outline: none;
       transition: border-color 0.2s;
     }
 
-    input[type="date"] {
-      min-height: 38px;
+    input[type="text"], input[type="date"] {
+      height: 38px;
+    }
+
+    /* 修正 iPhone Safari 日期文字對齊與高度 */
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+      margin: 0;
     }
 
     input[type="text"]:focus, input[type="date"]:focus, textarea:focus {
       border-color: var(--ink-main);
-      background: #ffffff;
+      background-color: #ffffff;
     }
 
     .btn-row {
