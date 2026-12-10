@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vlog 特別嘉賓邀請函 🤍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-fallback: #f5f3ef;
+      --ink-main: #2e2c29;
+      --ink-muted: #736f68;
+      --accent-line: #d4cfc5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg-fallback);
+      background-image: url("img/背景.jpg");
+      background-repeat: repeat;
+      background-size: clamp(240px, 45vw, 380px) auto;
+      background-position: top center;
+      color: var(--ink-main);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 32px) clamp(12px, 3vw, 20px);
+      font-family: "Noto Serif TC", "Cormorant Garamond", serif;
+      overflow-x: hidden;
+    }
+
+    /* ================= 階段一：蕾絲信封封面 ================= */
+    #envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 540px;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: clamp(14px, 3vw, 20px);
+      padding: 0 8px;
+    }
+
+    .page-header .en-subtitle {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: clamp(12px, 3vw, 14px);
+      letter-spacing: 2px;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(17px, 4.5vw, 21px);
+      font-weight: 500;
+      letter-spacing: clamp(1.5px, 0.6vw, 3px);
+      color: var(--ink-main);
+    }
+
+    .real-envelope-container {
+      position: relative;
+      width: min(460px, 92vw);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 16px 32px rgba(65, 58, 50, 0.16));
+    }
+
+    @media (hover: hover) {
+      .real-envelope-container:hover {
+        transform: translateY(-5px);
+      }
+    }
+
+    .real-envelope-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .card-custom-title {
+      position: absolute;
+      top: 41.5%;
+      left: 24%;
+      width: 52%;
+      height: 16.5%;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-custom-title .script-main {
+      font-family: "Great Vibes", "Cormorant Garamond", cursive;
+      font-size: clamp(20px, 6.2vw, 35px);
+      color: #262523;
+      line-height: 1.05;
+    }
+
+    .card-custom-title .script-sub {
+      font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+      font-style: italic;
+      font-size: clamp(9.5px, 2.8vw, 15px);
+      color: #4f4d48;
+      letter-spacing: 0.8px;
+      margin-top: 2px;
+    }
+
+    .real-envelope-container.open {
+      transform: scale(1.04) translateY(-6px);
+    }
+
+    .real-envelope-container.open .card-custom-title {
+      transform: translateY(-14px);
+    }
+
+    .open-hint {
+      margin-top: clamp(14px, 3.5vw, 20px);
+      color: var(--ink-main);
+      font-size: clamp(12.5px, 3.2vw, 13.5px);
+      letter-spacing: 2px;
+      animation: softPulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+
+    /* ================= 階段二：蕾絲花邊信紙外框 ================= */
+    .invitation-card {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+      min-height: 880px;
+      background-color: transparent;
+      background-image: url("img/信件1.png");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      background-position: center;
+      padding: 175px 110px 125px 110px;
+      position: relative;
+      filter: drop-shadow(0 18px 36px rgba(65, 58, 50, 0.14));
+      animation: cardReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .card-inner-content {
+      width: 100%;
+      max-width: 390px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 601px) {
+      .card-inner-content {
+        transform: translateX(8px);
+      }
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .progress-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .progress-step {
+      flex: 1;
+      height: 2px;
+      background: rgba(46, 44, 41, 0.15);
+      transition: background 0.35s ease;
+    }
+
+    .progress-step.active {
+      background: var(--ink-main);
+    }
+
+    .step-content {
+      display: none;
+      min-width: 0;
+    }
+
+    .step-content.active {
+      display: block;
+      animation: fadeStep 0.4s ease;
+    }
+
+    @keyframes fadeStep {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.48;
+      margin-bottom: 10px;
+      color: var(--ink-main);
+      word-break: break-word;
+    }
+
+    .desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+
+    .perk-highlight {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #dcd7cd;
+      border-left: 3px solid var(--ink-main);
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .perk-highlight > div:last-child {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .perk-highlight .option-icon {
+      font-size: 17px;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    .perk-highlight strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-main);
+      margin-bottom: 3px;
+    }
+
+    .perk-highlight span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      display: block;
+      word-break: break-word;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-main);
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .option-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #dcd7cd;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (hover: hover) {
+      .option-card:hover {
+        border-color: #8c867c;
+        background: #ffffff;
+      }
+    }
+
+    .option-card.selected {
+      border-color: var(--ink-main);
+      background: #ffffff;
+      box-shadow: inset 3px 0 0 var(--ink-main);
+    }
+
+    .option-icon {
+      font-size: 16px;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .option-text strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-main);
+      margin-bottom: 2px;
+      word-break: break-word;
+    }
+
+    .option-text span {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      display: block;
+      word-break: break-word;
+    }
+
+    input[type="text"], input[type="date"], textarea {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 100%;
+      padding: 9px 11px;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4cfc5;
+      border-radius: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      font-family: "Noto Serif TC", sans-serif;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--ink-main);
+      margin-bottom: 11px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"], input[type="date"] {
+      height: 38px;
+    }
+
+    /* 修正 iPhone Safari 日期文字對齊與高度 */
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+      margin: 0;
+    }
+
+    input[type="text"]:focus, input[type="date"]:focus, textarea:focus {
+      border-color: var(--ink-main);
+      background-color: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      flex: 1 1 auto;
+      min-width: 110px;
+      padding: 11px 14px;
+      font-family: "Noto Serif TC", sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      border-radius: 0;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--ink-main);
+      color: #ffffff;
+      border: 1px solid var(--ink-main);
+    }
+
+    @media (hover: hover) {
+      .btn-primary:hover:not(:disabled) {
+        background: #47443f;
+      }
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--ink-main);
+      border: 1px solid #c9c3b8;
+      flex: 0 0 auto;
+      min-width: 78px;
+    }
+
+    @media (hover: hover) {
+      .btn-secondary:hover {
+        background: #ffffff;
+      }
+    }
+
+    .summary-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #dcd7cd;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.75;
+      margin-top: 12px;
+      white-space: pre-line;
+      word-break: break-word;
+      color: var(--ink-main);
+    }
+
+    /* ================= 最後一頁：點陣翅膀與版權純文字標註 ================= */
+    .braille-wings-wrap {
+      margin-top: 35px;
+      text-align: center;
+      color: var(--ink-muted);
+      user-select: none;
+      max-width: 100%;
+      overflow: hidden;
+      animation: floatWings 3s ease-in-out infinite;
+    }
+
+    .braille-art {
+      display: inline-block;
+      font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", monospace;
+      font-size: clamp(5.8px, 1.85vw, 10px);
+      line-height: 1.12;
+      white-space: pre;
+      color: var(--ink-muted);
+      letter-spacing: 0;
+    }
+
+    .copyright-tag {
+      margin-top: 44px;
+      text-align: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--ink-muted);
+      opacity: 0.85;
+    }
+
+    @keyframes floatWings {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* ================= 手機版：縮小信封＋微調拉長信紙＋固定頂部基準位置 ================= */
+    @media (max-width: 600px) {
+      .real-envelope-container {
+        width: min(340px, 76vw);
+      }
+
+      .card-custom-title .script-main {
+        font-size: clamp(17px, 5.2vw, 26px);
+      }
+
+      .card-custom-title .script-sub {
+        font-size: clamp(8px, 2.3vw, 12px);
+        margin-top: 1px;
+      }
+
+      .open-hint {
+        margin-top: 12px;
+        font-size: 12px;
+      }
+
+      .invitation-card {
+        width: 95vw;
+        max-width: 95vw;
+        min-height: 0;
+        aspect-ratio: 680 / 980;
+        padding: 32% 0 0 0;
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      .card-inner-content {
+        width: 340px;
+        max-width: none;
+        margin: 0;
+        transform: translateX(6px) scale(calc(95vw / 700px));
+        transform-origin: top center;
+      }
+
+      .braille-wings-wrap {
+        margin-top: 48px;
+      }
+
+      .braille-art {
+        font-size: clamp(9.5px, 3vw, 16px);
+      }
+
+      .copyright-tag {
+        margin-top: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 階段一：真實圖片信封封面＋標題 -->
+  <div id="envelope-stage">
+    <header class="page-header">
+      <span class="en-subtitle">Special Guest Invitation</span>
+      <h1>VLOG 特別嘉賓出演邀請函</h1>
+    </header>
+
+    <div class="real-envelope-container" id="envelope" onclick="openEnvelope()">
+      <img src="img/信封3去背.png" alt="Lace Invitation Envelope" class="real-envelope-img">
+
+      <!-- 覆蓋在白色棉紙卡片上的標題文字（無背景） -->
+      <div class="card-custom-title">
+        <div class="script-main">You’re Invited</div>
+        <div class="script-sub">vlog guest · tap to open</div>
+      </div>
+    </div>
+
+    <p class="open-hint">點擊信封開啟邀請</p>
+  </div>
+
+  <!-- 階段二：互動式邀請問卷卡片（背景為 信件1.png） -->
+  <div class="invitation-card" id="card">
+    <div class="card-inner-content">
+      <div class="progress-bar">
+        <div class="progress-step active" id="prog-1"></div>
+        <div class="progress-step" id="prog-2"></div>
+        <div class="progress-step" id="prog-3"></div>
+        <div class="progress-step" id="prog-4"></div>
+        <div class="progress-step" id="prog-5"></div>
+      </div>
+
+      <!-- Step 1: 邀請函介紹、自訂出遊日期、行程主題與稱呼 -->
+      <div class="step-content active" id="step-1">
+        <span class="eyebrow">01 / 05 — The Invitation</span>
+        <h2>✰ 啾弟已邀請你成為 Vlog の 特別嘉賓 ⋆.˚</h2>
+
+        <p class="desc">
+          希望能把我們一起玩樂的畫面記錄下來～<br>
+          先填寫你想約的時間與主題，並確認你能接受的範圍!
+        </p>
+
+        <label class="field-label">出遊日期：</label>
+        <input type="date" id="tripDate">
+
+        <label class="field-label">行程主題 / 想一起去做什麼？</label>
+        <input type="text" id="tripTheme" placeholder="例如：咖啡廳探店、逛街買衣服、打卡拍美照...">
+
+        <label class="field-label">你的名字 / 影片裡希望怎麼稱呼你？</label>
+        <input type="text" id="guestName" placeholder="例如：諧音、數字、英文 or 暱稱等...">
+
+        <div class="btn-row">
+          <button class="btn-primary" onclick="nextStep(2)">開始填寫問卷 →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: 露臉程度確認 -->
+      <div class="step-content" id="step-2">
+        <span class="eyebrow">02 / 05 — Camera & Face</span>
+        <h2>關於「入鏡露臉」的接受度？</h2>
+        <p class="desc">剪輯時會依照你所選的選項去做調整，請選擇你最舒服的方式：</p>
+
+        <div class="option-group">
+          <div class="option-card" onclick="selectSingle(this, 'face', '大方露臉沒問題！')">
+            <div class="option-icon">📸</div>
+            <div class="option-text">
+              <strong>我是大E人，露臉沒問題ㄉ！</strong>
+              <span>就像平常相處一樣，只要不要太醜的截圖都行!</span>
+            </div>
+          </div>
+          <div class="option-card" onclick="selectSingle(this, 'face', '局部入鏡（背影、手部、側臉）')">
+            <div class="option-icon">🫧</div>
+            <div class="option-text">
+              <strong>局部入鏡就好</strong>
+              <span>可以拍背影、喝東西的手、或是不看鏡頭的側臉</span>
+            </div>
+          </div>
+          <div class="option-card" onclick="selectSingle(this, 'face', '需要可愛貼圖 / 模糊遮臉')">
+            <div class="option-icon">🎀</div>
+            <div class="option-text">
+              <strong>需要貼圖、糊糊特效遮一下</strong>
+              <span>露臉時幫我用貼圖或柔焦遮住</span>
+            </div>
+          </div>
+          <div class="option-card" onclick="selectSingle(this, 'face', '完全不入鏡')">
+            <div class="option-icon">🤍</div>
+            <div class="option-text">
+              <strong>完全不露臉</strong>
+              <span>偶有點害羞不敢露臉> <</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="prevStep(1)">上一步</button>
+          <button class="btn-primary" onclick="nextStep(3)">下一步 →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: 聲音收錄接受度（獨立一頁） -->
+      <div class="step-content" id="step-3">
+        <span class="eyebrow">03 / 05 — Voice Recording</span>
+        <h2>關於「聲音收錄」的接受度？</h2>
+        <p class="desc">如果影片中包含我們聊天的聲音，你希望：</p>
+
+        <div class="option-group">
+          <div class="option-card" onclick="selectSingle(this, 'voice', '原聲直接收錄沒問題')">
+            <div class="option-icon">💬</div>
+            <div class="option-text">
+              <strong>不用變聲，就直接用原來自己的聲音就好!</strong>
+              <span>正常聊天對話可以剪進影片裡(太私密的話題會剪掉的 噓～)</span>
+            </div>
+          </div>
+          <div class="option-card" onclick="selectSingle(this, 'voice', '搭配 BGM / 變聲處理')">
+            <div class="option-icon">🎶</div>
+            <div class="option-text">
+              <strong>搭配 BGM or 變聲處理</strong>
+              <span>聲音不要太明顯，以畫面跟背景音樂為主</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="prevStep(2)">上一步</button>
+          <button class="btn-primary" onclick="nextStep(4)">下一步 →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: 嘉賓專屬福利說明與備註 -->
+      <div class="step-content" id="step-4">
+        <span class="eyebrow">04 / 05 — Guest Perks</span>
+        <h2>你的「嘉賓專屬福利」</h2>
+
+        <div class="perk-highlight">
+          <div class="option-icon">🎬</div>
+          <div>
+            <strong>正式發布前搶先看成片</strong>
+            <span>剪好後會先讓你看影片，確認畫面沒問題再發佈到YT！</span>
+          </div>
+        </div>
+
+        <label class="field-label">想說的話 / 備註💌:</label>
+        <textarea id="notes" rows="2" placeholder="有什麼意見反饋都可以打在這裡哦!"></textarea>
+
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="prevStep(3)">上一步</button>
+          <button class="btn-primary" id="submitBtn" onclick="submitForm()">確認送出回覆</button>
+        </div>
+      </div>
+
+      <!-- Step 5: 送出成功畫面 + 點陣翅膀元素 + 純文字版權標註 -->
+      <div class="step-content" id="step-5">
+        <span class="eyebrow">05 / 05 — Sent Privately</span>
+        <h2>回覆信封已傳給啾弟🪽</h2>
+        <p class="desc">⤷ 只有啾弟本人看得到，不用擔心會外流哦～ ᗜ⩊ᗜ<br/>期待那天一起出去玩！</p>
+        <div class="summary-box" id="summaryText"></div>
+
+        <!-- 點陣翅膀裝飾 -->
+        <div class="braille-wings-wrap">
+          <pre class="braille-art">⣴⠛⠉⠉⠱⢦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡰⠞⠉⠉⠙⢦
+⣧⠀⠀⠀⠀⠀⠘⢦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡴⠊⠀⠀⠀⠀⠀⣼
+⠹⣄⠀⠀⠀⠀⠀⠀⠀⠙⠰⠦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡴⠖⠋⠀⠀⠀⠀⠀⠀⠀⣠⠏
+⠀⠙⢶⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢦⡀⠀⠀⠀⠀⠀⠀⡴⠋⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⡺⠊⠀
+⠀⠀⡼⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⡄⠀⠀⠀⢠⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⢧⠀⠀
+⠀⠀⢧⡀⠀⠀⠀⠀⠀⠀⠀⣴⠋⠉⢳⡄⣷⠀⠀⠀⣾⢠⡞⠉⠙⣦⠀⠀⠀⠀⠀⠀⠀⠀⡼⠀⠀
+⠀⠀⠀⠙⠒⢢⠀⠀⠀⠀⠀⢻⣀⠙⠛⣱⠇⠀⠀⠀⠸⣎⠛⠋⣠⡟⠀⠀⠀⠀⠀⡔⠒⠋⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠳⣄⣀⣀⡀⣤⠗⠛⠛⠁⠀⠀⠀⠀⠀⠀⠛⠙⠻⣤⣀⣀⣀⣤⠞⠀⠀⠀⠀⠀⠀</pre>
+        </div>
+
+        <!-- 純文字版權標註 -->
+        <p class="copyright-tag">@judy1007</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ▼▼▼ 請將下方的網址換成你自己的 Formspree 接收網址 ▼▼▼
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/mzegdrvr";
+    // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+    const GUEST_PERK = "發布前搶先看成片，確認畫面沒問題再發佈到 YT!";
+
+    const formData = {
+      date: '',
+      theme: '',
+      name: '',
+      face: '',
+      voice: '',
+      notes: ''
+    };
+
+    function openEnvelope() {
+      const env = document.getElementById('envelope');
+      const stage = document.getElementById('envelope-stage');
+      env.classList.add('open');
+
+      setTimeout(() => {
+        stage.style.opacity = '0';
+        stage.style.transform = 'scale(0.97)';
+      }, 450);
+
+      setTimeout(() => {
+        stage.style.display = 'none';
+        const card = document.getElementById('card');
+        card.style.display = window.innerWidth <= 600 ? 'flex' : 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 950);
+    }
+
+    function selectSingle(element, key, value) {
+      const parent = element.parentElement;
+      parent.querySelectorAll('.option-card').forEach(card => card.classList.remove('selected'));
+      element.classList.add('selected');
+      formData[key] = value;
+    }
+
+    function updateProgress(step) {
+      for (let i = 1; i <= 5; i++) {
+        const bar = document.getElementById(`prog-${i}`);
+        bar.classList.toggle('active', i <= step);
+      }
+    }
+
+    function nextStep(step) {
+      if (step === 2) {
+        const dateInput = document.getElementById('tripDate').value.trim();
+        const themeInput = document.getElementById('tripTheme').value.trim();
+        const nameInput = document.getElementById('guestName').value.trim();
+
+        if (!dateInput) {
+          alert('請先選擇出遊日期哦！');
+          return;
+        }
+        if (!themeInput) {
+          alert('請先填寫行程主題哦！');
+          return;
+        }
+        if (!nameInput) {
+          alert('請先填寫你的稱呼哦！');
+          return;
+        }
+
+        formData.date = dateInput;
+        formData.theme = themeInput;
+        formData.name = nameInput;
+      }
+      if (step === 3 && !formData.face) {
+        alert('請選擇一個你能夠接受的露臉程度哦！');
+        return;
+      }
+      if (step === 4 && !formData.voice) {
+        alert('請選擇聲音收錄的接受度哦！');
+        return;
+      }
+
+      document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+      document.getElementById(`step-${step}`).classList.add('active');
+      updateProgress(step);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevStep(step) {
+      document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+      document.getElementById(`step-${step}`).classList.add('active');
+      updateProgress(step);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function submitForm() {
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = '傳送中...';
+
+      formData.notes = document.getElementById('notes').value.trim() || '無特別備註';
+
+      const payload = {
+        _subject: `🎬 Vlog 嘉賓回覆通知：${formData.name}`,
+        出遊日期: formData.date,
+        行程主題: formData.theme,
+        綽號: formData.name,
+        露臉程度: formData.face,
+        聲音收錄: formData.voice,
+        嘉賓福利: GUEST_PERK,
+        特別備註: formData.notes
+      };
+
+      try {
+        if (!FORMSPREE_ENDPOINT.includes("你的專屬ID")) {
+          const response = await fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error('傳送失敗');
+        }
+
+        const summary = `出遊日期：${formData.date}\n` +
+                        `行程主題：${formData.theme}\n` +
+                        `綽號：${formData.name}\n` +
+                        `露臉程度：${formData.face}\n` +
+                        `聲音收錄：${formData.voice}\n` +
+                        `嘉賓福利：${GUEST_PERK}\n` +
+                        `特別備註：${formData.notes}`;
+
+        document.getElementById('summaryText').textContent = summary;
+        nextStep(5);
+      } catch (error) {
+        alert('網路連線似乎有點問題，請再試一次！');
+        btn.disabled = false;
+        btn.textContent = '確認送出回覆';
+      }
+    }
+  </script>
+</body>
+</html>
